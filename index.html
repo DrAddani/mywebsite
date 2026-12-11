@@ -31,7 +31,7 @@
    The site always opens in Arabic (Mo, 11-07-2026: "Can the website defult to the Arabic plz?"; English 10-21 → 11-07, Arabic 10-11 → 10-21); the EN | ع switch changes it for this visit.
    Shared contract with the episode pages: localStorage "al-lang" = "en" | "ar". */
 (function(){
-  var lang = 'ar';
+  var lang = location.hash==='#en'?'en':'ar';
   var h = document.documentElement;
   h.lang = lang; h.dir = lang === 'ar' ? 'rtl' : 'ltr';
 })();
@@ -543,7 +543,50 @@ html[data-theme="light"] .f-chem{--c:#A16207!important}
   html .follow{gap:22px}
 }
 </style>
-</head>
+<style>:root{--bg:#041123;--warm:#65eddd;--glow:#65eddd}
+html[data-theme=light]{--glow:#006c73}
+body,main{background:var(--bg)!important}
+.wrap{width:min(88%,1200px)!important;max-width:none!important;padding-inline:0!important}
+.bar{background:var(--bg)!important;position:relative!important}
+.bar-in{height:82px!important;min-height:0!important}
+.bar .logo img{height:42px!important;width:auto!important}
+#top{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 60% 60%,#12659a21,transparent 70%);padding:0;border:0}
+#top:before,#top:after{display:none}
+#top .hero-grid{display:flex;align-items:center;min-height:clamp(360px,35vw,520px);text-align:start;padding:0}
+#top h1{font:normal clamp(60px,8.5vw,124px)/1.1 Georgia,serif;letter-spacing:-.065em;margin:0 0 22px;color:var(--text)}
+html[lang=ar] #top h1{font:800 clamp(48px,6.45vw,96px)/1.55 Cairo,sans-serif;letter-spacing:0}
+#top .host{justify-content:flex-start;margin:0;font-size:clamp(16px,1.45vw,22px)}
+#top .av{width:48px;height:48px;border:1px solid var(--glow)}
+#cell{position:absolute;width:min(56vw,810px);height:auto;inset-inline-end:0;top:50%;transform:translateY(-50%);z-index:-1}
+#episodes{padding:12px 0 75px;background:none;border:0}
+.feature{display:grid;grid-template-columns:51% 1fr;align-items:center;gap:5%;background:linear-gradient(120deg,#357db522,#559bcc0c);border:1px solid var(--line);padding:16px;border-radius:26px}
+.feature .ep-pic,.row-pic{border-radius:15px;cursor:pointer}
+.feature h2{font-size:clamp(32px,4vw,68px)!important;line-height:1.35;margin:14px 0 26px}
+.meta{color:var(--glow);font:700 14px/1.6 var(--f-display);text-transform:uppercase;word-spacing:3px}
+.meta:before{content:'';display:inline-block;width:8px;height:8px;background:var(--glow);border-radius:50%;margin-inline-end:10px;box-shadow:0 0 14px var(--glow)}
+.feature .yt-bar{justify-content:flex-start;gap:10px}
+html[lang=ar] .feature .yt-bar{justify-content:flex-end}
+.feature .yt-pill{border-radius:30px;padding:12px 20px;font-size:17px}
+html[lang=en] .feature [lang=en],html[lang=ar] .feature [lang=ar]{background:#65eddd;color:#031326}
+#episodes .earlier-h{margin:54px 0 22px;font-size:32px}
+#episodes .ep-list{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 22px;max-width:none;width:100%}
+#episodes .ep-row{display:flex;flex-direction:column;align-items:stretch;gap:14px;background:none;border:none;padding:0;min-width:0}
+#episodes .row-pic{width:100%;height:auto;aspect-ratio:16/9}
+#episodes .row-txt{display:grid;gap:5px}
+#episodes .row-txt .ep-name{font-size:23px}
+#episodes .row-bar{display:flex;gap:8px;margin:0}
+#episodes .row-bar a{flex:1;padding:8px;font-size:15px}
+.ep-pic:hover img{transform:scale(1.035)}
+@media(max-width:960px){#episodes .ep-list{grid-template-columns:1fr 1fr}.feature .yt-pill{padding:9px;font-size:14px}.feature{gap:3%}.wrap{width:92%!important}}
+@media(max-width:720px){#top .hero-grid{min-height:0;padding:225px 0 32px;justify-content:center;text-align:center}#cell{width:370px;max-width:100%;top:109px;left:50%;right:auto;transform:translate(-50%,-50%)}#top h1{font-size:16vw;margin-bottom:10px}html[lang=ar] #top h1{font-size:11vw}#top .host{justify-content:center;font-size:15px}#top .av{width:36px;height:36px}.feature{display:block;padding:10px;border-radius:20px}.copy{padding:17px 7px 8px}.feature h2{margin:4px 0 15px}.feature .yt-pill{flex:1;font-size:16px}#episodes .ep-list{grid-template-columns:1fr}.bar-in{height:66px!important}.bar .logo img{height:32px!important}}
+#episodes .ep-row{background:#0c2037;padding-bottom:20px}
+#episodes .row-bar,#episodes .row-txt{align-self:stretch;text-align:start;padding:0 16px}
+#episodes .row-bar a:hover{color:#061429}
+html[lang=ar] #top h1{font-size:min(5.6vw,81px)}
+html #episodes.block{padding-block:12px 70px!important}
+@media(max-width:800px){.bar .bar-in{height:auto!important;min-height:104px!important;display:flex!important;flex-wrap:wrap;justify-content:space-between;gap:0;padding-block:8px!important}.bar .nav{position:static!important;order:4;width:100%;display:flex;justify-content:center;gap:28px;transform:none!important;padding:8px 0}.bar{height:auto!important}}
+@media(max-width:720px){html[lang=ar] #top h1{font-size:10.5vw}#top .hero-grid{padding-top:235px}#cell{top:116px}}
+</style></head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
@@ -582,80 +625,16 @@ html[data-theme="light"] .f-chem{--c:#A16207!important}
         </p>
       </div>
 
-      <div class="paper-wrap" aria-hidden="true">
-        <div class="paper-stack">
-          <div class="back"></div>
-          <svg class="page" viewBox="0 0 420 520">
-            <rect x="0" y="0" width="420" height="520" rx="14" fill="#F4F0E6"/>
-            <rect x="36" y="38" width="72" height="9" rx="2" fill="#015DAC"/>
-            <rect x="300" y="38" width="84" height="9" rx="2" fill="#C9C1B0"/>
-            <rect x="36" y="58" width="348" height="1.5" fill="#D6CEBD"/>
-            <rect x="36" y="80" width="320" height="16" rx="3" fill="#1F2433"/>
-            <rect x="36" y="104" width="236" height="16" rx="3" fill="#1F2433"/>
-            <rect x="36" y="134" width="190" height="7" rx="2" fill="#9A917F"/>
-            <rect x="36" y="164" width="58" height="8" rx="2" fill="#015DAC"/>
-            <rect x="36" y="184" width="348" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="32" y="197" width="356" height="17" rx="3" fill="#FFB84D" opacity=".9"/>
-            <rect x="36" y="202" width="312" height="7" rx="2" fill="#5A4A2A"/>
-            <rect x="36" y="220" width="340" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="36" y="238" width="300" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="36" y="270" width="160" height="128" rx="6" fill="none" stroke="#C9C1B0" stroke-width="1.5"/>
-            <rect x="56" y="350" width="22" height="34" rx="2" fill="#9A917F"/>
-            <rect x="88" y="322" width="22" height="62" rx="2" fill="#9A917F"/>
-            <rect x="120" y="296" width="22" height="88" rx="2" fill="#015DAC"/>
-            <rect x="152" y="336" width="22" height="48" rx="2" fill="#9A917F"/>
-            <rect x="214" y="274" width="170" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="214" y="292" width="150" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="214" y="310" width="166" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="214" y="328" width="120" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="214" y="346" width="160" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="214" y="364" width="140" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="36" y="420" width="348" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="36" y="438" width="326" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="36" y="456" width="270" height="7" rx="2" fill="#BDB4A2"/>
-            <rect x="36" y="486" width="110" height="7" rx="2" fill="#015DAC" opacity=".55"/>
-          </svg>
-        </div>
-        <div class="callout">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          <span data-i18n="hero.callout">What it really shows</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== EPISODES ========== -->
-  <section class="block" id="episodes" aria-labelledby="ep-h">
+      <canvas id="cell" width="1360" height="1000" aria-hidden="true"></canvas></div></section><section class="block" id="episodes" aria-labelledby="ep-h">
     <div class="wrap">
-      <div class="episode-heading">
-        <h2 id="ep-h" data-i18n="ep.title">Episodes</h2>
-        <p class="kicker" data-i18n="ep.kicker">Season 1</p>
-      </div>
-      <!-- Layout C "Latest + Earlier" (Mo, 10-12-2026: "C wins"): the newest episode big on top, older episodes as a compact list
-           below (scales to 20+). Each new episode: its card becomes the Latest card, the previous Latest moves to the top of the list. -->
-      <div class="latest">
-        <p class="latest-tag" data-i18n="ep.latest">Latest</p>
-        <div class="ep-card">
-          <div class="ep-thumb">
-            <span class="ep-pic">
+      <article class="feature"><span class="ep-pic">
               <img class="pic-en" src="episodes/assets/ep06/thumb-en-960.webp" srcset="episodes/assets/ep06/thumb-en-960.webp 960w, episodes/assets/ep06/thumb-en.webp 1280w" sizes="(max-width:640px) 92vw, 760px" width="1280" height="720" alt="Egg freezing: guarantee or gimmick? Episode 6" loading="lazy">
               <img class="pic-ar" src="episodes/assets/ep06/thumb-ar-960.webp" srcset="episodes/assets/ep06/thumb-ar-960.webp 960w, episodes/assets/ep06/thumb-ar.webp 1280w" sizes="(max-width:640px) 92vw, 760px" width="1280" height="720" alt="تجميد البويضات: ضمان أم خدعة؟ الحلقة 6" loading="lazy">
             </span>
-            <span class="ep-strip">
-              <img class="logo-en" src="assets/logo-white.png" alt="Addani Labs" width="480" height="151"><img class="logo-ar" src="assets/logo-ar-white.png" alt="مختبرات عداني" width="978" height="210">
-              <span class="ep-no" data-i18n="ep6.no">Episode 6</span>
-              <span class="ep-name" data-i18n="ep6.name">Egg Freezing</span>
-            </span>
-          </div>
-          <!-- EP6 (Mo, 12-01-2026: "Update the website with coming soon"): both buttons say Coming soon until the videos are Public (S7.24);
-               site_golive.py swaps them on launch day (S9.16). -->
-          <div class="yt-bar" dir="ltr" role="group" aria-label="Watch on YouTube">
+            <div class="copy"><div class="meta"><span data-i18n="ep.latest"></span> / <span data-i18n="ep6.no"></span></div><h2 id="ep-h" data-i18n="ep6.name"></h2><div class="yt-bar" dir="ltr" role="group" aria-label="Watch on YouTube">
             <a class="yt-pill" href="https://www.youtube.com/watch?v=szUsClNSxN0" target="_blank" rel="noopener" lang="en" aria-label="Watch in English on YouTube"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="#FF0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>English</a>
             <a class="yt-pill" href="https://www.youtube.com/watch?v=cLnsr4muZZY" target="_blank" rel="noopener" lang="ar" aria-label="شاهد بالعربية على يوتيوب"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="#FF0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>العربية</a>
-          </div>
-          </div>
-      </div>
-      <h3 class="earlier-h" data-i18n="ep.earlier">Earlier episodes</h3>
+          </div></div></article><h3 class="earlier-h" data-i18n="ep.earlier">Earlier episodes</h3>
       <ul class="ep-list">
         <li class="ep-row">
           <span class="row-pic ep-pic">
@@ -1130,5 +1109,28 @@ html[data-theme="light"] .f-chem{--c:#A16207!important}
   document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(function(){ w = 0; fit(); }, 0); }); });
 })();
 </script>
-</body>
+<script>(()=>{
+const c=document.querySelector('#cell'),g=c.getContext('2d'),tau=Math.PI*2;
+let seed=75;const r=()=>((seed=seed*16807%2147483647)/2147483647);
+g.translate(680,500);
+function haze(x,y,d,rgb){let a=g.createRadialGradient(x,y,0,x,y,d);a.addColorStop(0,rgb);a.addColorStop(1,'transparent');g.fillStyle=a;g.fillRect(x-d,y-d,d*2,d*2)}
+haze(0,0,490,'#007cff77');
+g.globalCompositeOperation='lighter';
+for(let k=0;k<1300;k++){let x=(r()-.5)*1260,y=(r()-.5)*920;g.fillStyle='rgba(119,209,255,'+r()*.6+')';g.fillRect(x,y,2,2)}
+for(let i=0;i<3;i++){g.beginPath();g.ellipse(0,0,455+i*52,174+i*21,-.48,0,tau);g.strokeStyle='#88dfff55';g.lineWidth=1.3;g.stroke()}
+for(let i=0;i<160;i++){
+let a=i/160*tau,x=331*Math.cos(a),y=331*Math.sin(a);
+g.beginPath();g.moveTo(x,y);g.lineTo(x*1.023,y*1.023);g.strokeStyle='#78dfff77';g.stroke()}
+for(let k=0;k<2;k++){
+for(let i=0;i<68000;i++){
+let a=r()*tau,z=2*r()-1,b=Math.acos(z),s=Math.sin(b),t=a+0.22*Math.sin(5*b),d=(k?123:298)*(1+.056*Math.sin(7*t+5*b)*s+.038*Math.cos(12*b-3*a)*s+.023*Math.cos(23*t+11*b)*s+.042*(r()-.5)),x=d*s*Math.cos(a),y=d*s*Math.sin(a),p=r()**4;
+g.fillStyle=k?(i%3?'#ff8b3b':'#fff2ac'):(Math.sin(5*t+6*b)>0?'#29fde2':'#3a90ff');
+g.globalAlpha=(.08+.83*p)*(k?.105:.83);let w=.8+p*3.6;g.fillRect(x,y,w,w)
+}}
+g.globalAlpha=1;haze(0,0,170,'#ff681d60');
+for(let [x,y] of [[-406,180],[351,-335],[440,-135],[-210,-220],[174,236]]){haze(x,y,36,'#25f2ff');g.fillStyle='white';g.beginPath();g.arc(x,y,5,0,tau);g.fill()}
+document.querySelectorAll('.ep-pic').forEach(pic=>pic.onclick=()=>pic.parentElement.querySelector('a[lang='+document.documentElement.lang+']').click());
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.parentElement.onpointermove=e=>{c.style.translate=(e.clientX/innerWidth-.5)*16+'px 0'};
+})();
+</script></body>
 </html>
