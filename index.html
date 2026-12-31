@@ -6,7 +6,7 @@
 <title>Discoveries | Addani Labs</title>
 <meta name="description" content="Discoveries: recent scientific breakthroughs, explained from the paper. A science series in English and Arabic with Mohamed Addani, PhD.">
 <link rel="canonical" href="https://www.addanilabs.com/">
-<meta name="theme-color" content="#05382b">
+<meta name="theme-color" content="#6e2a12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Addani Labs">
 <meta property="og:url" content="https://www.addanilabs.com/">
@@ -45,7 +45,7 @@
 <style>
 /* COVER: the page wears the latest episode. Each episode sets --paper / --ink; dark mode = the lights are off. */
 :root{
-  --paper:#c7edda;--ink:#05382b;               /* Episode 7's colour: only the cover (first screen) wears it; the rest of the page is deep navy (dark) or cream (light) */
+  --paper:#e8d2ae;--ink:#6e2a12;               /* Episode 8's colour: only the cover (first screen) wears it; the rest of the page is deep navy (dark) or cream (light) */
   --cover:var(--ink);--on-cover:var(--paper);
   --ground:#050c24;--text:#fff;--soft:#aab6d8;--rule:#1d2a52;
   --band:#0c1739;--on-band:#fff;
@@ -87,7 +87,7 @@ html[lang=en] .cover h1{font-size:min(19vw,max(30.5svh,180px));line-height:.9;le
 html[lang=en] .star{left:auto;right:0;height:min(73svh,46.5vw)}
 html[lang=ar] .star{height:min(66svh,41.6vw)}
 html[lang=ar] .soc[href$='addanilabs'][href*='youtube']{order:-1}
-.cover::after{content:"";position:absolute;z-index:-3;bottom:-8vw;left:6vw;width:64vw;height:48vw;background:radial-gradient(closest-side,#1fb27a66,transparent);transition:opacity .5s}
+.cover::after{content:"";position:absolute;z-index:-3;bottom:-8vw;left:6vw;width:64vw;height:48vw;background:radial-gradient(closest-side,#d48a3c55,transparent);transition:opacity .5s}
 html[lang=en] .cover::after{left:auto;right:6vw}html[data-theme=light] .cover::after{opacity:0}
 .cover-copy{margin-top:auto;margin-inline-end:auto;padding:0 var(--gut) clamp(28px,6svh,64px);width:min(49vw,820px)}
 .host{display:flex;align-items:center;gap:14px;font-size:21px;margin-bottom:clamp(18px,5svh,52px)}
@@ -236,22 +236,33 @@ footer{padding-block:32px 44px;border-top:1px solid var(--rule)}.foot{display:fl
   <!-- ========== HERO ========== -->
   <section class="cover" id="top" aria-labelledby="hero-h">
     <h1 id="hero-h" data-i18n="hero.title">Discoveries</h1>
-    <img class="star pic-ar" src="assets/cover/ep07-ar.webp" width="1280" height="720" alt="">
-    <img class="star pic-en" src="assets/cover/ep07-en.webp" width="1280" height="720" alt="">
+    <img class="star pic-ar" src="assets/cover/ep08-ar.webp" width="1280" height="720" alt="">
+    <img class="star pic-en" src="assets/cover/ep08-en.webp" width="1280" height="720" alt="">
     <div class="cover-copy">
       <p class="host"><span class="av"><img src="assets/mohamed-addani-avatar.jpg" alt="" width="300" height="300"></span>
         <span><span data-i18n="hero.with">with</span> <b data-i18n="hero.name">Mohamed Addani, PhD</b></span></p>
-      <p class="issue" data-i18n="ep7.no"></p>
-      <h2 data-i18n="ep7.cover"></h2>
+      <p class="issue" data-i18n="ep8.no"></p>
+      <h2 data-i18n="ep8.cover"></h2>
       <div class="yt-bar" dir="ltr" role="group" aria-label="Watch on YouTube">
-            <a class="yt-pill" href="https://www.youtube.com/watch?v=ao9b9vJigVo" target="_blank" rel="noopener" lang="en" aria-label="Watch in English on YouTube"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="#FF0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>English</a>
-            <a class="yt-pill" href="https://www.youtube.com/watch?v=GUjmOp6Hi_E" target="_blank" rel="noopener" lang="ar" aria-label="شاهد بالعربية على يوتيوب"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="#FF0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>العربية</a>
+            <a class="yt-pill" href="#episodes" lang="en" aria-disabled="true" aria-label="English: coming soon"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="#FF0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg><span class="pill-txt">English<span class="pill-soon" data-i18n="ep8.soon">Coming soon</span></span></a>
+            <a class="yt-pill" href="#episodes" lang="ar" aria-disabled="true" aria-label="العربية: قريبًا"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="#FF0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg><span class="pill-txt">العربية<span class="pill-soon" data-i18n="ep8.soon">Coming soon</span></span></a>
           </div>
     </div>
   </section>
   <section class="block" id="episodes" aria-labelledby="ep-h"><div class="wrap">
       <h2 class="earlier-h" id="ep-h" data-i18n="ep.earlier">Earlier episodes</h2>
       <ul class="ep-list">
+        <li class="ep-row" style="--p:#c7edda;--k:#05382b">
+          <span class="row-pic ep-pic">
+              <img class="pic-en" src="episodes/assets/ep07/thumb-en-960.webp" srcset="episodes/assets/ep07/thumb-en-960.webp 960w, episodes/assets/ep07/thumb-en.webp 1280w" sizes="(max-width:640px) 92vw, 370px" width="1280" height="720" alt="Genetic test before marriage? Episode 7" loading="lazy">
+              <img class="pic-ar" src="episodes/assets/ep07/thumb-ar-960.webp" srcset="episodes/assets/ep07/thumb-ar-960.webp 960w, episodes/assets/ep07/thumb-ar.webp 1280w" sizes="(max-width:640px) 92vw, 370px" width="1280" height="720" alt="ماذا تقول لك جيناتك قبل الزواج؟ الحلقة 7" loading="lazy">
+          </span>
+          <span class="row-txt"><span class="ep-no" data-i18n="ep7.no">Episode 7</span><span class="ep-name" data-i18n="ep7.name">Genetic Testing</span></span>
+          <div class="yt-bar row-bar" dir="ltr" role="group" aria-label="Watch on YouTube">
+            <a class="yt-pill" href="https://www.youtube.com/watch?v=ao9b9vJigVo" target="_blank" rel="noopener" lang="en" aria-label="Watch in English on YouTube"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="#FF0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>English</a>
+            <a class="yt-pill" href="https://www.youtube.com/watch?v=GUjmOp6Hi_E" target="_blank" rel="noopener" lang="ar" aria-label="شاهد بالعربية على يوتيوب"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="#FF0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>العربية</a>
+          </div>
+        </li>
         <li class="ep-row" style="--p:#f7dce5;--k:#6b1238">
           <span class="row-pic ep-pic">
               <img class="pic-en" src="episodes/assets/ep06/thumb-en-960.webp" srcset="episodes/assets/ep06/thumb-en-960.webp 960w, episodes/assets/ep06/thumb-en.webp 1280w" sizes="(max-width:640px) 92vw, 370px" width="1280" height="720" alt="Egg freezing: guarantee or gimmick? Episode 6" loading="lazy">
@@ -540,6 +551,10 @@ footer{padding-block:32px 44px;border-top:1px solid var(--rule)}.foot{display:fl
       'ep7.soon': 'Coming soon',
       'ep7.name': 'Genetic Testing',
       'ep7.cover': 'Genetic test before marriage?',
+      'ep8.no': 'Episode 8',
+      'ep8.soon': 'Coming soon',
+      'ep8.name': 'Fasting',
+      'ep8.cover': 'Fasting: inside your body?',
       'abs.all': 'Show every abstract',
       'ep.latest': 'Latest',
       'ep.earlier': 'Earlier episodes',
@@ -615,6 +630,10 @@ footer{padding-block:32px 44px;border-top:1px solid var(--rule)}.foot{display:fl
       'ep7.soon': 'قريبًا',
       'ep7.name': 'الفحص الجيني',
       'ep7.cover': 'ماذا تقول لك جيناتك قبل الزواج؟',
+      'ep8.no': 'الحلقة 8',
+      'ep8.soon': 'قريبًا',
+      'ep8.name': 'الصيام',
+      'ep8.cover': 'الصيام: ماذا يفعل بجسمك؟',
       'abs.all': 'اعرض كل الملخصات',
       'ep.latest': 'الأحدث',
       'ep.earlier': 'حلقات سابقة',
